@@ -56,7 +56,7 @@ jobs:
       contents: read
       packages: read
       security-events: write   # the callee declares this even when SARIF upload is off
-    uses: garymike/security-workflows/.github/workflows/sast.yml@97f2e9ea0da2ac7bf1188138cff69bf2328c9640
+    uses: garymike/security-workflows/.github/workflows/sast.yml@d2c13c915fee59adad1d8c935e1b60db390ad7b6
 
   iac-security:
     # Checkov over Dockerfiles, compose, Bicep, Terraform, pipelines. Drop this job
