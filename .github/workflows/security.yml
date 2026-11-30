@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: garymike/security-workflows/.github/workflows/gha-security.yml@97f2e9ea0da2ac7bf1188138cff69bf2328c9640
+    uses: garymike/security-workflows/.github/workflows/gha-security.yml@d2c13c915fee59adad1d8c935e1b60db390ad7b6
 
   sast:
     # Semgrep p/default. Drop this job only if the repo has no language Semgrep
