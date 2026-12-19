@@ -16,9 +16,11 @@ name: Dependabot auto-merge
 #            scans. Add a test job and move the repo to `tested`.
 #   manual   nothing. Also the default when the field is missing.
 #
-# Majors never auto-merge. Neither does an update Dependabot cannot classify
-# (a digest-only or branch-ref bump), except the garymike/security-workflows
-# pins, which are our own code and fail the very checks they update.
+# Majors never auto-merge, and below 1.0 a minor bump counts as a major.
+# Neither does an update Dependabot cannot classify (a digest-only bump).
+# The exception is the garymike/security-workflows pins: our own code, which
+# the required checks run, and which Dependabot labels semver-major because a
+# branch ref has no version.
 #
 # OFF until you opt in, because a template copies files but not settings:
 #   1. main requires checks (branch protection or a ruleset). This workflow
@@ -91,10 +93,17 @@ jobs:
             version-update:semver-major) size=major ;;
             *) size=unknown ;;
           esac
+          # Below 1.0, Cargo and npm's caret ranges treat a minor bump as breaking
+          # (0.58 -> 0.62 is a new API), but Dependabot still labels it minor.
+          zero_minor=$(jq '[.[] | select((.prevVersion // "") | test("^v?0\\.")) | select(.updateType == "version-update:semver-minor")] | length' <<<"$DEPS_JSON")
+          [ "$size" = small ] && [ "$zero_minor" -gt 0 ] && size=major
 
           # 3. Apply the level.
+          reason="level $level allows it"
           if [ "$own_pins" = true ]; then
-            :   # our own reusable workflows
+            # Our own reusable workflows. Dependabot labels a pin move semver-major
+            # because the ref has no version; the required checks run the new pin.
+            reason="every update is a garymike/security-workflows pin"
           elif [ "$size" = unknown ]; then
             hold "Dependabot could not classify this update ('$UPDATE_TYPE')"
           elif [ "$security" = true ]; then
@@ -118,4 +127,4 @@ jobs:
           # 5. Merge with a method the repo allows.
           method=$(gh api "repos/$REPO" --jq 'if .allow_squash_merge then "squash" elif .allow_merge_commit then "merge" else "rebase" end')
           gh pr merge --auto "--$method" "$PR_URL"
-          echo "::notice::Auto-merge enabled ($method): level=$level ecosystem=$ECOSYSTEM update=$UPDATE_TYPE group=${GROUP:-none}. GitHub merges once the required checks pass."
+          echo "::notice::Auto-merge enabled ($method) because $reason: level=$level ecosystem=$ECOSYSTEM update=$UPDATE_TYPE group=${GROUP:-none}. GitHub merges once the required checks pass."
