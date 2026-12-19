@@ -57,6 +57,8 @@ jobs:
       contents: write        # update the PR branch (GitHub makes the merge commit)
       pull-requests: write   # the update-branch endpoint
       actions: write         # dispatch the workflows behind the required checks
+      checks: read           # read each PR's check runs; private repos refuse without it
+      statuses: read         # and its commit statuses
     steps:
       - name: Update the oldest auto-merge PR that is behind
         env:
