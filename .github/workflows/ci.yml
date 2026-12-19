@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Lets dependabot-keep-current.yml re-run these checks after it updates a branch.
+  workflow_dispatch:
   workflow_call:
   schedule:
     - cron: "17 9 * * 1"  # weekly, to catch new advisories in unchanged dependencies
