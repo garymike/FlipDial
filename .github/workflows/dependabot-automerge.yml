@@ -45,9 +45,13 @@ jobs:
     # The PR author, not github.actor: a re-run or a push by someone else onto
     # the Dependabot branch must not count. fetch-metadata also refuses a PR that
     # carries a commit Dependabot did not author.
+    # Skip a PR that already has auto-merge on: dependabot-keep-current.yml (or a
+    # person) updated its branch with a merge commit Dependabot did not author,
+    # which fetch-metadata would reject, and there is nothing left to decide.
     if: >-
       vars.DEPENDABOT_AUTOMERGE == 'true' &&
-      github.event.pull_request.user.login == 'dependabot[bot]'
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.auto_merge == null
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
