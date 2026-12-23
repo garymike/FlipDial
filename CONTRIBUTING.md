@@ -16,6 +16,7 @@ If you need real cards to measure extraction accuracy, keep them in a folder out
 
 - `.gitignore` excludes `data/`, `inbox/`, `archive/`, `.env` and local config files.
 - [gitleaks](https://github.com/gitleaks/gitleaks) runs as a pre-commit hook and in CI.
+- The shared security scan runs betterleaks. If it flags a made-up test value, add the value's SHA-256 to `.betterleaks-values`, with a comment that says why it is harmless.
 - CI fails if an image or vCard file appears outside `demo/` or `web/public/`.
 
 Install the hooks once:

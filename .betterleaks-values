@@ -1,0 +1,7 @@
+# Values that betterleaks 2.x may ignore, one SHA-256 of the exact value per line.
+# Only list values that are not secret: the SHA-256 of a weak password can be guessed.
+# A listed value is ignored everywhere in this repo, so keep each one explained.
+
+# Dummy passwords in tests that check Settings hides secrets from repr().
+11e84fcc231aa77ac784c3985a90538234c2f314e075e8ac93b3e0c2a9833e15
+f6b32e66d8de9a43da58779a12abb1390b32f0d4560ecc9fc15fca0de9923a1e
